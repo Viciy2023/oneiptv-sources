@@ -1,6 +1,8 @@
 name: ONETV source filter (sync + extra sources)
 
 on:
+  schedule:
+    - cron: "25 22 * * *"
   workflow_dispatch:
     inputs:
       publish_mode:
@@ -51,7 +53,7 @@ jobs:
 
       - name: Save & publish outputs according to mode
         env:
-          MODE: ${{ github.event.inputs.publish_mode }}
+          MODE: ${{ github.event.inputs.publish_mode || 'publish' }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
@@ -75,7 +77,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "${{ github.event.inputs.publish_mode }}" = "publish" ]; then
+          MODE="${{ github.event.inputs.publish_mode || 'publish' }}"
+          if [ "$MODE" = "publish" ]; then
             git add channels.m3u8 report.json scripts/verify_and_pick.py scripts/upstream-sync.json
           else
             git add test-output/ scripts/verify_and_pick.py scripts/upstream-sync.json
@@ -84,7 +87,7 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "chore(actions): source filter ${{ github.event.inputs.publish_mode }} run $(date -u +%F-%H%M)"
+          git commit -m "chore(actions): source filter ${{ github.event.inputs.publish_mode || 'publish' }} run $(date -u +%F-%H%M)"
           for i in 1 2 3; do
             if git pull --rebase origin main && git push origin main; then
               echo "Push succeeded"
