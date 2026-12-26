@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-26 09:46 UTC",
+  "generated_at": "2026-12-26 12:11 UTC",
   "source_snapshot": "2026-12-26 04:41:02",
-  "channels_kept": 69,
-  "entries_total": 94,
+  "channels_kept": 64,
+  "entries_total": 77,
   "line_stats": {
-    "hd_only": 44,
+    "hd_only": 51,
     "net_only": 0,
-    "dual_line": 25
+    "dual_line": 13
   },
   "no_audio_dropped": 1,
   "skipped_lowres_declared": 31,
@@ -43,14 +43,14 @@
     "青海卫视",
     "黑龙江卫视"
   ],
-  "probe_total": 642,
-  "probe_cache_hits": 46,
-  "probe_failed": 491,
-  "probe_lowres_real": 14,
-  "probe_slow_bandwidth": 44,
+  "probe_total": 652,
+  "probe_cache_hits": 53,
+  "probe_failed": 536,
+  "probe_lowres_real": 11,
+  "probe_slow_bandwidth": 29,
   "health_skipped_probe": 0,
   "cross_check": {
-    "multi_source": 915,
+    "multi_source": 892,
     "conflict_dropped": 297,
     "conflicts": [
       {
@@ -155,6 +155,11 @@
             "src": "live.m3u",
             "raw": "金鹰卡通",
             "channel": "金鹰卡通"
+          },
+          {
+            "src": "txt",
+            "raw": "安徽卫视",
+            "channel": "安徽卫视"
           }
         ]
       },
@@ -170,6 +175,31 @@
             "src": "live.m3u",
             "raw": "山西卫视",
             "channel": "山西卫视"
+          }
+        ]
+      },
+      {
+        "url": "https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8",
+        "labels": [
+          {
+            "src": "ipv4.m3u",
+            "raw": "苏州4K",
+            "channel": "苏州4K"
+          },
+          {
+            "src": "result.m3u",
+            "raw": "苏州4k",
+            "channel": "苏州4K"
+          },
+          {
+            "src": "live.m3u",
+            "raw": "苏州4k",
+            "channel": "苏州4K"
+          },
+          {
+            "src": "iptv4.m3u",
+            "raw": "睢宁综合",
+            "channel": "睢宁综合"
           }
         ]
       },
@@ -929,6 +959,21 @@
         ]
       },
       {
+        "url": "http://l.cztvcloud.com/channels/lantian/SXxiangshan1/720p.m3u8",
+        "labels": [
+          {
+            "src": "ipv4.m3u",
+            "raw": "象山新闻综合",
+            "channel": "象山新闻综合"
+          },
+          {
+            "src": "iptv4.m3u",
+            "raw": "象山综合",
+            "channel": "象山综合"
+          }
+        ]
+      },
+      {
         "url": "http://m3u8file.lstv.org.cn/nmip-media/channellive/channel1/playlist.m3u8",
         "labels": [
           {
@@ -1263,8 +1308,8 @@
           },
           {
             "src": "iptv4.m3u",
-            "raw": "邯郸公共频道",
-            "channel": "邯郸公共频道"
+            "raw": "邯郸公共",
+            "channel": "邯郸公共"
           }
         ]
       },
@@ -2355,11 +2400,6 @@
             "src": "live.m3u",
             "raw": "浙江生活",
             "channel": "浙江生活"
-          },
-          {
-            "src": "iptv4.m3u",
-            "raw": "浙江经济生活",
-            "channel": "浙江经济生活"
           }
         ]
       },
@@ -2380,6 +2420,11 @@
             "src": "live.m3u",
             "raw": "浙江民生休闲",
             "channel": "浙江民生休闲"
+          },
+          {
+            "src": "iptv4.m3u",
+            "raw": "浙江民生",
+            "channel": "浙江民生"
           }
         ]
       },
@@ -2645,11 +2690,6 @@
             "src": "live.m3u",
             "raw": "象山综合",
             "channel": "象山综合"
-          },
-          {
-            "src": "iptv4.m3u",
-            "raw": "象山综合",
-            "channel": "象山综合"
           }
         ]
       },
@@ -2665,11 +2705,6 @@
             "src": "result.m3u",
             "raw": "绍兴公共",
             "channel": "绍兴公共"
-          },
-          {
-            "src": "iptv4.m3u",
-            "raw": "绍兴电视台公共",
-            "channel": "绍兴电视台公共"
           }
         ]
       },
@@ -4924,51 +4959,6 @@
         ]
       },
       {
-        "url": "http://ali-m-l.cztv.com/channels/lantian/channel06/1080p.m3u8",
-        "labels": [
-          {
-            "src": "live.m3u",
-            "raw": "浙江民生休闲",
-            "channel": "浙江民生休闲"
-          },
-          {
-            "src": "iptv4.m3u",
-            "raw": "浙江民生",
-            "channel": "浙江民生"
-          }
-        ]
-      },
-      {
-        "url": "http://124.90.45.52:9901/tsfile/live/1008_1.m3u8?key=txiptv&playlive=1&authid=0",
-        "labels": [
-          {
-            "src": "live.m3u",
-            "raw": "浙江生活",
-            "channel": "浙江生活"
-          },
-          {
-            "src": "txt",
-            "raw": "浙江经视",
-            "channel": "浙江经视"
-          }
-        ]
-      },
-      {
-        "url": "http://ali-xwl.cztv.com/live/channel021080Plxw.m3u8",
-        "labels": [
-          {
-            "src": "live.m3u",
-            "raw": "浙江钱江",
-            "channel": "浙江钱江"
-          },
-          {
-            "src": "iptv4.m3u",
-            "raw": "浙江钱江都市",
-            "channel": "浙江钱江都市"
-          }
-        ]
-      },
-      {
         "url": "http://ali-m-l.cztv.com/channels/lantian/channel02/1080p.m3u8",
         "labels": [
           {
@@ -4980,6 +4970,21 @@
             "src": "iptv4.m3u",
             "raw": "浙江钱江频道",
             "channel": "浙江钱江频道"
+          }
+        ]
+      },
+      {
+        "url": "http://ali-xwl.cztv.com/live/channel02720Plxw.m3u8",
+        "labels": [
+          {
+            "src": "live.m3u",
+            "raw": "浙江钱江",
+            "channel": "浙江钱江"
+          },
+          {
+            "src": "iptv4.m3u",
+            "raw": "浙江钱江都市",
+            "channel": "浙江钱江都市"
           }
         ]
       },
@@ -5293,8 +5298,8 @@
           },
           {
             "src": "iptv4.m3u",
-            "raw": "2026-12-26 12:09:12",
-            "channel": "2026122612:09:12"
+            "raw": "2026-12-26 18:06:45",
+            "channel": "2026122618:06:45"
           }
         ]
       },
@@ -5344,32 +5349,32 @@
         ]
       },
       {
-        "url": "http://122.141.60.94:8888/tsfile/live/1028_1.m3u8?key=txiptv&playlive=1&authid=0",
-        "labels": [
-          {
-            "src": "txt",
-            "raw": "CCTV文化精品",
-            "channel": "CCTV文化精品"
-          },
-          {
-            "src": "txt",
-            "raw": "央视文化精品",
-            "channel": "央视文化精品"
-          }
-        ]
-      },
-      {
         "url": "http://122.141.60.94:8888/tsfile/live/1035_1.m3u8?key=txiptv&playlive=1&authid=0",
         "labels": [
           {
             "src": "txt",
-            "raw": "CCTV台球",
-            "channel": "CCTV台球"
+            "raw": "央视台球",
+            "channel": "央视台球"
           },
           {
             "src": "txt",
-            "raw": "央视台球",
-            "channel": "央视台球"
+            "raw": "CCTV台球",
+            "channel": "CCTV台球"
+          }
+        ]
+      },
+      {
+        "url": "http://122.141.60.94:8888/tsfile/live/1028_1.m3u8?key=txiptv&playlive=1&authid=0",
+        "labels": [
+          {
+            "src": "txt",
+            "raw": "央视文化精品",
+            "channel": "央视文化精品"
+          },
+          {
+            "src": "txt",
+            "raw": "CCTV文化精品",
+            "channel": "CCTV文化精品"
           }
         ]
       },
@@ -5378,18 +5383,18 @@
         "labels": [
           {
             "src": "txt",
-            "raw": "服务器01 2026-12-26 11:58:46",
-            "channel": "服务器012026122611:58:46"
+            "raw": "服务器01 2026-12-26 18:00:23",
+            "channel": "服务器012026122618:00:23"
           },
           {
             "src": "txt",
-            "raw": "服务器02 2026-12-26 15:58:13",
-            "channel": "服务器022026122615:58:13"
+            "raw": "服务器02 2026-12-26 14:06:18",
+            "channel": "服务器022026122614:06:18"
           },
           {
             "src": "txt",
-            "raw": "服务器03 2026-12-26 14:06:18",
-            "channel": "服务器032026122614:06:18"
+            "raw": "服务器03 2026-12-26 15:58:13",
+            "channel": "服务器032026122615:58:13"
           },
           {
             "src": "txt",
@@ -5398,21 +5403,22 @@
           },
           {
             "src": "txt",
-            "raw": "服务器05 2026-12-26 17:00:09",
-            "channel": "服务器052026122617:00:09"
+            "raw": "服务器05 2026-12-26 19:04:18",
+            "channel": "服务器052026122619:04:18"
           },
           {
             "src": "txt",
-            "raw": "服务器06 2026-12-26 13:39:50",
-            "channel": "服务器062026122613:39:50"
+            "raw": "服务器06 未知",
+            "channel": "服务器06未知"
           }
         ]
       }
     ]
   },
   "res_distribution": {
-    "1080p": 81,
-    "720p": 13
+    "1080p": 64,
+    "720p": 12,
+    "2160p": 1
   },
   "channels": [
     {
@@ -5424,18 +5430,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.154:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "CCTV1",
-      "name": "CCTV1",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "net",
-      "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8"
+      "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8"
     },
     {
       "channel": "CCTV10",
@@ -5446,18 +5441,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.194.149:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "CCTV10",
-      "name": "CCTV10",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/cctv10.m3u8"
+      "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8"
     },
     {
       "channel": "CCTV11",
@@ -5471,17 +5455,6 @@
       "url": "http://121.57.88.206:898/hls/11/index.m3u8"
     },
     {
-      "channel": "CCTV11",
-      "name": "CCTV11",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/cctv11.m3u8"
-    },
-    {
       "channel": "CCTV12",
       "name": "CCTV12",
       "group": "央视",
@@ -5490,7 +5463,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.199.59:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://38.75.136.137:98/gslb/dsdqpub/cctv12hd.m3u8?auth=testpub"
     },
     {
       "channel": "CCTV13",
@@ -5498,10 +5471,10 @@
       "group": "央视",
       "real": "1920x1080",
       "codec": "h264",
-      "declared": 1080,
+      "declared": 720,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.154:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://107.150.60.122/live/cctv13hd.m3u8"
     },
     {
       "channel": "CCTV14",
@@ -5512,18 +5485,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.194.149:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "CCTV14",
-      "name": "CCTV14",
-      "group": "央视",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/cctv14.m3u8"
+      "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8"
     },
     {
       "channel": "CCTV16",
@@ -5534,7 +5496,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://122.136.195.178:8085/hls/16/index.m3u8"
+      "url": "http://219.147.245.238:25480/newlive/live/hls/107/live.m3u8"
     },
     {
       "channel": "CCTV17",
@@ -5545,7 +5507,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://122.136.195.178:8085/hls/17/index.m3u8"
+      "url": "http://45.192.97.170:8880/play/265882.m3u8"
     },
     {
       "channel": "CCTV2",
@@ -5556,7 +5518,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.194.149:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.198.104:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV2",
@@ -5578,7 +5540,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.154:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://173.208.234.146/live/cctv3.m3u8"
     },
     {
       "channel": "CCTV3",
@@ -5614,17 +5576,6 @@
       "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8"
     },
     {
-      "channel": "CCTV6",
-      "name": "CCTV6",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "hd",
-      "url": "http://101.66.194.243:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
       "channel": "CCTV7",
       "name": "CCTV7",
       "group": "央视",
@@ -5633,7 +5584,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.154:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://121.57.88.206:898/hls/7/index.m3u8"
     },
     {
       "channel": "CCTV8",
@@ -5644,17 +5595,6 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.56:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "CCTV8",
-      "name": "CCTV8",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "net",
       "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8"
     },
     {
@@ -5666,7 +5606,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.154:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://122.136.195.178:8085/hls/9/index.m3u8"
     },
     {
       "channel": "CGTN",
@@ -5732,29 +5672,7 @@
       "declared": 720,
       "fallback": false,
       "line": "hd",
-      "url": "http://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8"
-    },
-    {
-      "channel": "东南卫视",
-      "name": "东南卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "hd",
-      "url": "http://101.66.198.154:9901/tsfile/live/0137_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "东南卫视",
-      "name": "东南卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/dnws.m3u8"
+      "url": "https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8"
     },
     {
       "channel": "东方卫视",
@@ -5765,29 +5683,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.194.243:9901/tsfile/live/0018_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "东方卫视",
-      "name": "东方卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "net",
       "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8"
-    },
-    {
-      "channel": "东方卫视4K",
-      "name": "东方卫视4K",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "hd",
-      "url": "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8"
     },
     {
       "channel": "东森美洲卫视",
@@ -5848,7 +5744,7 @@
       "channel": "内蒙古卫视",
       "name": "内蒙古卫视",
       "group": "卫视",
-      "real": "1280x720",
+      "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
@@ -5878,6 +5774,17 @@
       "url": "http://sagrad.org:8181/3m1080p/snnl.m3u8"
     },
     {
+      "channel": "凤凰资讯",
+      "name": "凤凰资讯",
+      "group": "凤凰",
+      "real": "1280x720",
+      "codec": "h264",
+      "declared": 0,
+      "fallback": false,
+      "line": "hd",
+      "url": "http://43.152.224.209/qctv.fengshows.cn/live/0701pin72.flv"
+    },
+    {
       "channel": "北京卫视",
       "name": "北京卫视",
       "group": "卫视",
@@ -5886,7 +5793,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.56:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.243:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "北京卫视",
@@ -5930,17 +5837,6 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.104:9901/tsfile/live/0123_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "四川卫视",
-      "name": "四川卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "net",
       "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8"
     },
     {
@@ -6007,7 +5903,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.194.149:9901/tsfile/live/0130_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://45.192.97.170:8880/play/265883.m3u8"
     },
     {
       "channel": "安徽卫视",
@@ -6029,7 +5925,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.194.243:9901/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://45.192.97.170:8880/play/265897.m3u8"
     },
     {
       "channel": "山东卫视",
@@ -6062,17 +5958,6 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.56:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "广东卫视",
-      "name": "广东卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "net",
       "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8"
     },
     {
@@ -6117,7 +6002,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://srs.iyb983.cn/video/CYS/index.m3u8"
+      "url": "https://srs.iyb983.cn/video/CYS/index.m3u8"
     },
     {
       "channel": "旅游卫视",
@@ -6128,29 +6013,18 @@
       "declared": 0,
       "fallback": false,
       "line": "hd",
-      "url": "http://221.221.137.78:8000/tsfile/live/0114_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://110.72.85.118:808/hls/1/index.m3u8"
     },
     {
-      "channel": "江苏卫视",
-      "name": "江苏卫视",
+      "channel": "江苏卫视4K",
+      "name": "江苏卫视4K",
       "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "hd",
-      "url": "http://101.66.198.104:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "江苏卫视",
-      "name": "江苏卫视",
-      "group": "卫视",
-      "real": "1920x1080",
+      "real": "3840x2160",
       "codec": "h264",
       "declared": 0,
       "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/jsws.m3u8"
+      "line": "hd",
+      "url": "http://120.33.232.246:5000/proxy/jstv-676.m3u8"
     },
     {
       "channel": "河北卫视",
@@ -6183,7 +6057,18 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "https://ali-xwl.cztv.com/live/channel011080Pnew.m3u8"
+      "url": "http://45.192.97.170:8880/play/265902.m3u8"
+    },
+    {
+      "channel": "浙江卫视",
+      "name": "浙江卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 1080,
+      "fallback": false,
+      "line": "net",
+      "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ZHEJIANG-HQ/G_ZHEJIANG-HQ.m3u8"
     },
     {
       "channel": "海南卫视",
@@ -6194,7 +6079,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HAINAN-HQ/G_HAINAN-HQ.m3u8"
+      "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HAINAN-HQ/G_HAINAN-HQ.m3u8"
     },
     {
       "channel": "海峡卫视",
@@ -6219,28 +6104,6 @@
       "url": "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8"
     },
     {
-      "channel": "湖北卫视",
-      "name": "湖北卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "line": "hd",
-      "url": "http://101.66.195.168:9901/tsfile/live/0132_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "湖北卫视",
-      "name": "湖北卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/hbws.m3u8"
-    },
-    {
       "channel": "湖南卫视",
       "name": "湖南卫视",
       "group": "卫视",
@@ -6249,7 +6112,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.198.56:9901/tsfile/live/0019_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://192.151.150.154/live/hnws4k.m3u8"
     },
     {
       "channel": "湖南卫视",
@@ -6263,17 +6126,6 @@
       "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8"
     },
     {
-      "channel": "澳亚卫视台",
-      "name": "澳亚卫视台",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "hd",
-      "url": "http://218.13.139.26:9901/tsfile/live/1081_1.m3u8?key=txiptv&playlive=1&authid=0"
-    },
-    {
       "channel": "甘肃卫视",
       "name": "甘肃卫视",
       "group": "卫视",
@@ -6282,7 +6134,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://198.204.228.26/live/gswshd.m3u8"
+      "url": "http://173.208.212.130:8181/720p/gswshd.m3u8"
     },
     {
       "channel": "甘肃卫视",
@@ -6318,17 +6170,6 @@
       "url": "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8"
     },
     {
-      "channel": "西藏藏语卫视",
-      "name": "西藏藏语卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "hd",
-      "url": "http://120.33.232.246:5000/relay/xizang-tibetan.m3u8"
-    },
-    {
       "channel": "贵州卫视",
       "name": "贵州卫视",
       "group": "卫视",
@@ -6338,17 +6179,6 @@
       "fallback": false,
       "line": "hd",
       "url": "http://45.192.97.170:8880/play/265888.m3u8"
-    },
-    {
-      "channel": "贵州卫视",
-      "name": "贵州卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/gzws.m3u8"
     },
     {
       "channel": "辽宁卫视",
@@ -6370,7 +6200,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://107.150.60.122/live/cqwshd.m3u8"
+      "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CHONGQING-HQ/G_CHONGQING-HQ.m3u8"
     },
     {
       "channel": "陕西卫视",
@@ -6381,18 +6211,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://45.192.97.170:8880/play/265898.m3u8"
-    },
-    {
-      "channel": "陕西卫视",
-      "name": "陕西卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "line": "net",
-      "url": "http://sagrad.org:8181/3m1080p/snws.m3u8"
+      "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8"
     },
     {
       "channel": "青海卫视",
@@ -6403,7 +6222,7 @@
       "declared": 1080,
       "fallback": false,
       "line": "hd",
-      "url": "http://107.150.60.122/live/qhws.m3u8"
+      "url": "http://198.204.228.26/live/qhws.m3u8"
     },
     {
       "channel": "香港卫视",
@@ -6422,10 +6241,10 @@
       "group": "卫视",
       "real": "1920x1080",
       "codec": "h264",
-      "declared": 1080,
+      "declared": 720,
       "fallback": false,
       "line": "hd",
-      "url": "http://101.66.199.59:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://38.75.136.137:98/gslb/dsdqpub/hljwshd.m3u8?auth=testpub"
     },
     {
       "channel": "凤凰中文",
