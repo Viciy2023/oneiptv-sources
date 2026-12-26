@@ -1,0 +1,94 @@
+name: ONETV source filter (sync + extra sources)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_mode:
+        description: "test=结果只写 test-output 供分析；publish=正式发布到 channels.m3u8 并同步 R2 主链"
+        type: choice
+        options:
+          - test
+          - publish
+        default: test
+      extra_sources:
+        description: "额外候选源 URL（逗号分隔）"
+        type: string
+        default: "http://145.239.69.111:20240/live.txt,http://45.192.97.170:6001/txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: onetv-source-filter
+  cancel-in-progress: false
+
+jobs:
+  filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ffmpeg and curl
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg curl
+          ffprobe -version | head -1
+
+      - name: Monitor & sync upstream script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -u scripts/sync_upstream.py
+
+      - name: Run filter with extra candidate sources
+        run: python3 -u scripts/run_with_extra_sources.py --extra-sources "${{ github.event.inputs.extra_sources }}"
+
+      - name: Save & publish outputs according to mode
+        env:
+          MODE: ${{ github.event.inputs.publish_mode }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -e
+          if [ "$MODE" = "publish" ]; then
+            cp output/channels.m3u8 channels.m3u8
+            cp output/report.json report.json
+            if [ -n "$R2_ACCOUNT_ID" ] && [ -n "$R2_API_TOKEN" ]; then
+              curl -sS --fail-with-body --max-time 90 -X PUT                 -H "Authorization: Bearer $R2_API_TOKEN"                 -H "Content-Type: audio/x-mpegurl; charset=utf-8"                 -H "Cache-Control: public, max-age=1800"                 --data-binary "@channels.m3u8"                 "https://api.cloudflare.com/client/v4/accounts/$R2_ACCOUNT_ID/r2/buckets/${R2_BUCKET:-oneiptvapk}/objects/onetv-channels.m3u8" > /tmp/r2_resp.json
+              python3 -c "import json; d=json.load(open('/tmp/r2_resp.json')); assert d.get('success'), d; print('R2 main manifest upload OK')"
+            fi
+          else
+            mkdir -p test-output
+            cp output/channels.m3u8 test-output/channels.m3u8
+            cp output/report.json test-output/report.json
+            python3 scripts/make_test_summary.py
+          fi
+
+      - name: Commit and push results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ github.event.inputs.publish_mode }}" = "publish" ]; then
+            git add channels.m3u8 report.json scripts/verify_and_pick.py scripts/upstream-sync.json
+          else
+            git add test-output/ scripts/verify_and_pick.py scripts/upstream-sync.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(actions): source filter ${{ github.event.inputs.publish_mode }} run $(date -u +%F-%H%M)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "Push succeeded"
+              break
+            fi
+            sleep 5
+          done
