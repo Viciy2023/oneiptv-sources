@@ -1,0 +1,15 @@
+{
+  "name": "upstream-pack-tools",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "上游 iptv 服务端的兼容补丁与预构建包工具（供 CI/本机 Node 与 Android 内嵌使用）",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.14.0",
+    "regexpu-core": "^6.2.0",
+    "adm-zip": "^0.5.16"
+  }
+}
