@@ -1,0 +1,44 @@
+name: Logo 台标定时同步
+
+on:
+  schedule:
+    # UTC 周六 20:30 = 北京时间周日 04:30，每周一次
+    - cron: "30 20 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logo-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Sync curated logos from fanmingming/live to R2 logos/
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python3 scripts/sync_logos.py
+
+      - name: Write job summary
+        if: success()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          print("## Logo 台标同步完成\n")
+          print("- 台标来源：[fanmingming/live](https://github.com/fanmingming/live)（GPL-3.0，图标商标归各电视台所有）")
+          print("- R2 路径前缀：`logos/`")
+          print("- 索引地址：https://oneiptvapk.alibabagroup.de5.net/logos/index.json")
+          PY
