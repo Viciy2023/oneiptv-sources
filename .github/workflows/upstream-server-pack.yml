@@ -52,11 +52,7 @@ jobs:
           fi
           echo "TAG=$TAG" >> "$GITHUB_OUTPUT"
           echo "upstream target tag = $TAG"
-          ONLINE_TAG=$(curl -sS -L --max-time 20 "$MANIFEST_URL?t=$(date +%s)" | python3 -c "import sys,json
-try:
-    print(json.load(sys.stdin).get('versionTag',''))
-except Exception:
-    print('')" || true)
+          ONLINE_TAG=$(curl -sS -L --max-time 20 "$MANIFEST_URL?t=$(date +%s)" | python3 -c "import sys,json; t=sys.stdin.read().strip(); print(json.loads(t).get('versionTag','')) if t else print('')" || true)
           echo "online manifest versionTag = ${ONLINE_TAG:-<none>}"
           if [ "$ONLINE_TAG" = "$TAG" ] && [ "$INPUT_FORCE" != "true" ]; then
             echo "should_build=false" >> "$GITHUB_OUTPUT"
