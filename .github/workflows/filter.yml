@@ -15,7 +15,7 @@ on:
       extra_sources:
         description: "额外候选源 URL（逗号分隔）"
         type: string
-        default: "http://145.239.69.111:20240/live.txt,http://45.192.97.170:6001/txt"
+        default: "http://45.192.97.170:6001/txt"
 
 permissions:
   contents: write
