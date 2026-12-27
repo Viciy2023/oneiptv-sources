@@ -1,0 +1,68 @@
+name: tmp-r2-logos-cleanup
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete only logos/ prefix via R2 API
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.parse, urllib.request
+          
+          acct = os.environ["R2_ACCOUNT_ID"].strip()
+          token = os.environ["R2_API_TOKEN"].strip()
+          bucket = (os.environ.get("R2_BUCKET") or "oneiptvapk").strip()
+          base = f"https://api.cloudflare.com/client/v4/accounts/{urllib.parse.quote(acct)}/r2/buckets/{urllib.parse.quote(bucket)}/objects"
+          headers = {"Authorization": f"Bearer {token}", "User-Agent": "R2-Logo-Cleanup/1.0"}
+          
+          def req(method, url, data=None):
+              r = urllib.request.Request(url, data=data, method=method, headers=headers)
+              with urllib.request.urlopen(r, timeout=30) as resp:
+                  return resp.status, resp.read().decode("utf-8", "replace")
+          
+          keys = []
+          cursor = None
+          for _ in range(50):
+              qs = {"prefix": "logos/", "per_page": "1000"}
+              if cursor:
+                  qs["cursor"] = cursor
+              url = base + "?" + urllib.parse.urlencode(qs)
+              st, body = req("GET", url)
+              info = json.loads(body)
+              res = info.get("result") or []
+              for o in res:
+                  k = o.get("key")
+                  if k and k.startswith("logos/"):
+                      keys.append(k)
+              ri = info.get("result_info") or {}
+              cursor = ri.get("cursor") or info.get("cursor")
+              if not cursor or not keys:
+                  break
+              if not ri.get("isTruncated", bool(cursor)):
+                  break
+          
+          print(f"Listed {len(keys)} objects under logos/ prefix")
+          deleted, failed = 0, 0
+          for k in keys:
+              if not k.startswith("logos/"):
+                  continue
+              url = base + "/" + urllib.parse.quote(k, safe="")
+              try:
+                  st, body = req("DELETE", url)
+                  deleted += 1
+              except urllib.error.HTTPError as e:
+                  failed += 1
+                  if failed <= 5:
+                      print(f"DELETE failed for {k}: HTTP {e.code} {e.read().decode('utf-8','replace')[:200]}")
+              except Exception as e:
+                  failed += 1
+          print(f"R2_CLEANUP_RESULT listed={len(keys)} deleted={deleted} failed={failed}")
+          PY
