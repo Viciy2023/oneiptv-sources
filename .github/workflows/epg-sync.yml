@@ -1,0 +1,84 @@
+name: EPG 节目单定时同步
+
+on:
+  schedule:
+    # GitHub cron 使用 UTC：02:20=北京10:20（紧跟 kuke 10:05 更新）、11:20=北京19:20（晚高峰前）、17:20=北京次日01:20（紧跟 kuke 00:30 更新）
+    - cron: "20 2,11,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epg-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Merge and validate EPG from public sources
+        run: python3 scripts/sync_epg.py
+
+      - name: Upload EPG to R2 CDN
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID" && test -n "$R2_API_TOKEN"
+          BUCKET="${R2_BUCKET:-oneiptvapk}"
+          upload_obj() {
+            local file="$1" obj="$2" ctype="$3"
+            curl -sS --fail-with-body --max-time 120 -X PUT \
+              -H "Authorization: Bearer $R2_API_TOKEN" \
+              -H "Content-Type: $ctype" \
+              -H "Cache-Control: public, max-age=1800" \
+              --data-binary "@$file" \
+              "https://api.cloudflare.com/client/v4/accounts/$R2_ACCOUNT_ID/r2/buckets/$BUCKET/objects/$obj" > /tmp/r2_epg_resp.json
+            python3 -c "import json; d=json.load(open('/tmp/r2_epg_resp.json')); assert d.get('success'), d; print('R2 upload OK: $obj')"
+          }
+          upload_obj "epg/epg.xml.gz" "epg.xml.gz" "application/gzip"
+          upload_obj "epg/epg.xml" "epg.xml" "application/xml; charset=utf-8"
+          upload_obj "epg/epg-meta.json" "epg-meta.json" "application/json; charset=utf-8"
+
+      - name: Commit compressed EPG snapshot when changed
+        run: |
+          set -euo pipefail
+          if git status --porcelain -- epg/epg.xml.gz epg/epg-meta.json | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add epg/epg.xml.gz epg/epg-meta.json
+            git commit -m "chore(epg): 自动同步更新合并节目单快照"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "EPG snapshot unchanged, skip git commit."
+          fi
+
+      - name: Publish EPG assets to GitHub Release epg-latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view epg-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create epg-latest --repo "$GITHUB_REPOSITORY" --title "EPG 最新节目单（Actions 自动同步）" --notes "由 epg-sync.yml 定时合并公开源整理生成，含元数据 epg-meta.json。"
+          gh release upload epg-latest epg/epg.xml.gz epg/epg.xml epg/epg-meta.json --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Write job summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          m = json.load(open("epg/epg-meta.json", encoding="utf-8"))
+          print("## EPG 同步完成\n")
+          print(f"- 频道数：{m['channelCount']}，节目条数：{m['programmeCount']}，当前有节目在播的频道：{m['nowPlayingChannelCount']}")
+          print(f"- 压缩包大小：{m['gzBytes']/1024:.1f} KB，SHA256：`{m['gzSha256']}`")
+          print("- 公网地址：")
+          for u in m["urls"]:
+              print(f"  - `{u}`")
+          PY
