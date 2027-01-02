@@ -1,27 +1,27 @@
 {
-  "generatedAtUtc": "2027-01-01T18:54:50+00:00",
-  "generatedAtBeijing": "2027-01-02T02:54:50+08:00",
+  "generatedAtUtc": "2027-01-02T09:20:20+00:00",
+  "generatedAtBeijing": "2027-01-02T17:20:20+08:00",
   "channelCount": 226,
-  "programmeCount": 10245,
-  "nowPlayingChannelCount": 223,
-  "gzBytes": 137082,
-  "xmlBytes": 1464917,
-  "gzSha256": "65af3443a22b3392ff356ffdf7cd54233a74d04149f7a7cb4e183c4bf335c426",
-  "xmlSha256": "a8fddc1bf92c04e7bbc7946e8eb0e5260b952a1c868203552c98c78344eb1cfc",
+  "programmeCount": 12720,
+  "nowPlayingChannelCount": 226,
+  "gzBytes": 173351,
+  "xmlBytes": 1839004,
+  "gzSha256": "74d86f0b8646926fe890f728be3fc987b7f88636acc4feb1c0e3164006062c9e",
+  "xmlSha256": "0cf1e20d55cc08c9789275371ab41c5fec2a6b665118b324ac6b42343d0cf8a2",
   "windowBeijingStart": "2027-01-02T00:00:00+08:00",
   "windowBeijingEnd": "2027-01-06T00:00:00+08:00",
   "sources": [
     {
       "name": "kuke31",
       "url": "https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz",
-      "programmesSeen": 133140,
-      "programmesKeptWindow": 8694
+      "programmesSeen": 133188,
+      "programmesKeptWindow": 8679
     },
     {
       "name": "suzukua",
       "url": "https://raw.githubusercontent.com/suzukua/epg/hidden/t.xml.gz",
-      "programmesSeen": 34817,
-      "programmesKeptWindow": 3637
+      "programmesSeen": 38059,
+      "programmesKeptWindow": 6074
     }
   ],
   "urls": [
